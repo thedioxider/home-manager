@@ -1,0 +1,10 @@
+theme = "Cyberpunk"
+
+[servers.liberachat]
+server = "irc.libera.chat"
+nickname = "Diomentia"
+channels = ["#halloy"]
+
+[servers.redacted]
+server = "irc.scratch-network.net"
+nickname = "Diomentia"
