@@ -32,5 +32,6 @@
     };
     discord.enable = true;
     lutris.enable = true;
+    halloy.enable = true;
   };
 }
