@@ -32,6 +32,25 @@
     };
     discord.enable = true;
     lutris.enable = true;
-    halloy.enable = true;
+    halloy = {
+      enable = true;
+      settings = {
+        "servers.liberachat" = {
+          server = "irc.libera.chat";
+          nickname = "Diomentia";
+          channels = [
+            "#halloy"
+          ];
+        };
+        "servers.redacted" = {
+          server = "irc.scratch-network.net";
+          nickname = "Diomentia";
+          channels = [
+            "#RED-invites"
+            "#RED-interviewprep"
+          ];
+        };
+      };
+    };
   };
 }
