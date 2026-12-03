@@ -15,9 +15,9 @@
       url = "github:zjeffer/split-monitor-workspaces/v0.57.2";
       inputs.hyprland.follows = "hyprland";
     };
-    hyprcapture = {
-      url = "github:gfhdhytghd/HyprCapture/v0.7.0-v0.57.2";
-      inputs.hyprland.follows = "hyprland";
+    waytator = {
+      url = "github:faetalize/waytator/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

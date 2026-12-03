@@ -1,6 +1,5 @@
 { pkgs, inputs, ... }:
 let
-  hyprcapture = inputs.hyprcapture.packages.${pkgs.stdenv.buildPlatform.system}.default;
   graceful-hyprshutdown = pkgs.writeShellApplication {
     name = "graceful-hyprshutdown";
     runtimeInputs = with pkgs; [ hyprshutdown ];
@@ -52,8 +51,6 @@ in
       hl.plugin.load("${
         inputs.hyprland-split-monitor-workspaces.packages.${pkgs.stdenv.hostPlatform.system}.default
       }/lib/libsplit-monitor-workspaces.so")
-      hl.plugin.load("${hyprcapture}/lib/libhyprcapture.so")
-      hl.config({ plugin = { hyprcapture = { helper = "${hyprcapture}/bin/hyprcapture-ui" } } })
 
       local root = debug.getinfo(1, "S").source:match("@(.*/)")
       package.path = package.path .. ";" .. root .. "land/?.lua"
@@ -62,10 +59,12 @@ in
   };
 
   home.packages = [
-    hyprcapture
+    inputs.waytator.packages.${pkgs.stdenv.hostPlatform.system}.default
     graceful-hyprshutdown
   ]
   ++ (with pkgs; [
+    grim
+    slurp
     gpu-screen-recorder
     hyprland-guiutils
     hyprland-protocols
