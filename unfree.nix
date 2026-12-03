@@ -9,7 +9,6 @@ lib: pkg:
   "steam"
   "steam-unwrapped"
   "aseprite"
-  "claude-code"
   "zoom"
   "idea"
   "cuda-merged"

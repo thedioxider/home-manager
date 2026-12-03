@@ -1,6 +1,6 @@
 { pkgs, inputs, ... }:
 let
-  hyprcapture = pkgs.callPackage ./hyprcapture { inherit inputs pkgs; };
+  hyprcapture = inputs.hyprcapture.packages.${pkgs.stdenv.buildPlatform.system}.default;
   graceful-hyprshutdown = pkgs.writeShellApplication {
     name = "graceful-hyprshutdown";
     runtimeInputs = with pkgs; [ hyprshutdown ];
