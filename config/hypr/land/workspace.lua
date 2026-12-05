@@ -9,7 +9,6 @@ hl.config({
 	dwindle = {
 		force_split = 2,
 		preserve_split = true, -- If yes, mainMod + Y to change orientation
-		special_scale_factor = 0.9,
 		precise_mouse_move = true,
 	},
 
@@ -29,14 +28,13 @@ hl.config({
 
 ---- Setup all existing workspaces
 local SMW_COUNT = 6
-hl.config({
-	plugin = {
-		split_monitor_workspaces = {
-			count = SMW_COUNT,
-			keep_focused = true,
-			enable_persistent_workspaces = true,
-		},
-	},
+local smw = require("smw")
+smw.setup({
+	workspace_count = SMW_COUNT,
+	keep_focused = true,
+	enable_persistent_workspaces = true,
+	enable_wrapping = true,
+	restore_workspaces_on_monitor_reconnect = true,
 })
 
 -- On disconnect, move windows from the removed monitor's Nth workspace
@@ -178,4 +176,10 @@ hl.window_rule({
 	},
 	border_size = 0,
 	rounding = 0,
+})
+
+hl.workspace_rule({
+	workspace = "special:magic",
+	layout = "scrolling",
+	gaps_out = 100,
 })

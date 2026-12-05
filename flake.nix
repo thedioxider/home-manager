@@ -13,7 +13,8 @@
     hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
     hyprland-split-monitor-workspaces = {
       url = "github:zjeffer/split-monitor-workspaces/v0.57.2";
-      inputs.hyprland.follows = "hyprland";
+      # inputs.hyprland.follows = "hyprland";
+      flake = false;
     };
     waytator = {
       url = "github:faetalize/waytator/stable";
