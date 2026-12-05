@@ -10,13 +10,14 @@
       url = "github:nix-community/neovim-nightly-overlay";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
-    hyprland.url = "github:hyprwm/Hyprland/v0.55.2";
+    hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
     hyprland-split-monitor-workspaces = {
-      url = "github:Duckonaut/split-monitor-workspaces/v0.55.2";
-      inputs.hyprland.follows = "hyprland";
+      url = "github:zjeffer/split-monitor-workspaces/v0.57.2";
+      # inputs.hyprland.follows = "hyprland";
+      flake = false;
     };
-    claude-desktop = {
-      url = "github:aaddrick/claude-desktop-debian";
+    waytator = {
+      url = "github:faetalize/waytator/stable";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

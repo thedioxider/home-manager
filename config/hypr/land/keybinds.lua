@@ -6,7 +6,7 @@ hl.config({
 })
 
 local programs = require("programs")
-local smw = hl.plugin.split_monitor_workspaces
+local smw = require("smw")
 
 local function dsp_by_layout(cases)
 	return function()
@@ -22,7 +22,7 @@ local function dsp_by_layout(cases)
 		else
 			hl.notification.create({
 				text = "Layout have no such binding",
-				duration = 1000,
+				timeout = 1000,
 				icon = "confused",
 			})
 		end
@@ -54,58 +54,70 @@ hl.bind(MAIN_MOD .. "+ALT+H", hl.dsp.focus({ monitor = "l" }))
 hl.bind(MAIN_MOD .. "+ALT+L", hl.dsp.focus({ monitor = "r" }))
 hl.bind(MAIN_MOD .. "+ALT+K", hl.dsp.focus({ monitor = "u" }))
 hl.bind(MAIN_MOD .. "+ALT+J", hl.dsp.focus({ monitor = "d" }))
-local function cur_and_next_monitor()
-	local mons = hl.get_monitors()
-	local cur = hl.get_active_monitor()
-	if not cur or #mons < 2 then
-		return nil
+
+local function swap_workspaces(a, b)
+	local function change_id(from, to)
+		hl.dispatch(hl.dsp.workspace.change_id({
+			workspace = tostring(from),
+			id = to,
+		}))
 	end
-	for i, m in ipairs(mons) do
-		if m.id == cur.id then
-			return cur, mons[i % #mons + 1]
+	local function swap_ids(a, b)
+		local tmp = 100000
+		while hl.get_workspace(tostring(tmp)) do
+			tmp = tmp + 1
 		end
+		change_id(a, tmp)
+		change_id(b, a)
+		change_id(tmp, b)
+	end
+
+	local function move_workspace(id, monitor)
+		hl.dispatch(hl.dsp.workspace.move({
+			workspace = tostring(id),
+			monitor = monitor.name,
+		}))
+	end
+	local wa = hl.get_workspace(tostring(a))
+	local wb = hl.get_workspace(tostring(b))
+	if wa and wb then
+		local amon = wa.monitor
+		move_workspace(a, wb.monitor)
+		move_workspace(b, amon)
+		swap_ids(a, b)
 	end
 end
 
-local function swap_workspace_windows(a, b)
-	local wa = hl.get_workspace_windows(a)
-	local wb = hl.get_workspace_windows(b)
-	for _, w in ipairs(wa) do
-		hl.dispatch(hl.dsp.window.move({ workspace = tostring(b), follow = false, window = w }))
-	end
-	for _, w in ipairs(wb) do
-		hl.dispatch(hl.dsp.window.move({ workspace = tostring(a), follow = false, window = w }))
-	end
-end
-
--- Swap windows of the active workspaces (SHIFT) or of all same-numbered
--- workspaces (ALT) between the current and the next monitor
+-- Swap windows of the active workspaces or of all same-numbered
+-- workspaces between the current and the next monitor
 local function swap_with_next_monitor(all)
-	local cur, nxt = cur_and_next_monitor()
-	local a = cur and cur.active_workspace
-	local b = nxt and nxt.active_workspace
-	if not a or not b or a.id < 1 or b.id < 1 then
+	local cur = hl.get_active_monitor()
+	local nxt = hl.get_monitor("+1")
+	if not cur or not nxt or cur.id == nxt.id then
+		return
+	end
+	local a = cur.active_workspace.id
+	local b = nxt.active_workspace.id
+	if not a or not b or a < 1 or b < 1 then
 		return
 	end
 	local active = hl.get_active_window()
 	if all then
-		local count = hl.get_config("plugin:split_monitor_workspaces:count")
-		local base_a = math.floor((a.id - 1) / count) * count
-		local base_b = math.floor((b.id - 1) / count) * count
-		for i = 1, count do
-			swap_workspace_windows(base_a + i, base_b + i)
+		local count = smw.get_amount_of_workspaces()
+		local base_a = a - (a - 1) % count
+		local base_b = b - (b - 1) % count
+		for i = 0, count - 1 do
+			swap_workspaces(base_a + i, base_b + i)
 		end
 	else
-		swap_workspace_windows(a.id, b.id)
+		swap_workspaces(a, b)
 	end
 	if active then
 		hl.dispatch(hl.dsp.focus({ window = active }))
 	end
 end
 
-hl.bind(MAIN_MOD .. "+A", function()
-	smw.change_monitor("+1")
-end)
+hl.bind(MAIN_MOD .. "+A", hl.dsp.window.move({ monitor = "+1", follow = true }))
 hl.bind(MAIN_MOD .. "+SHIFT+A", function()
 	swap_with_next_monitor(false)
 end)
@@ -114,9 +126,7 @@ hl.bind(MAIN_MOD .. "+ALT+A", function()
 end)
 
 hl.layer_rule({ match = { namespace = "selection" }, no_anim = true })
-hl.bind("Print", function()
-	hl.plugin.hyprcapture.open()
-end)
+hl.bind("Print", hl.dsp.exec_cmd(programs.screenshot_region))
 
 -- Move focus with MAIN_MOD + arrow keys
 hl.bind(MAIN_MOD .. "+left", hl.dsp.focus({ direction = "l" }))
@@ -169,7 +179,7 @@ hl.bind(
 			then
 				hl.dispatch(hl.dsp.focus({ direction = "u" }))
 			else
-				smw.workspace("m-1")
+				smw.cycle_workspaces("prev")()
 			end
 		end,
 	})
@@ -186,7 +196,7 @@ hl.bind(
 			then
 				hl.dispatch(hl.dsp.focus({ direction = "d" }))
 			else
-				smw.workspace("m+1")
+				smw.cycle_workspaces("next")()
 			end
 		end,
 	})
@@ -274,41 +284,31 @@ hl.bind(
 -- Switch workspaces with MAIN_MOD + [0-9]
 -- Move active window to a workspace with MAIN_MOD + SHIFT + [0-9]
 for i = 0, 9 do
-	hl.bind(MAIN_MOD .. "+" .. i, function()
-		smw.workspace(i)
-	end)
-	hl.bind(MAIN_MOD .. "+SHIFT+" .. i, function()
-		smw.move_to_workspace_silent(i)
-	end)
+	hl.bind(MAIN_MOD .. "+" .. i, smw.workspace(i))
+	hl.bind(MAIN_MOD .. "+SHIFT+" .. i, smw.move_to_workspace_silent(i))
 end
 
 -- Special workspace (scratchpad)
 hl.bind(MAIN_MOD .. "+grave", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(MAIN_MOD .. "+SHIFT+grave", hl.dsp.window.move({ workspace = "special:magic", follow = false }))
-hl.workspace_rule({
-	workspace = "special:magic",
-	layout = "master",
-})
+hl.bind(MAIN_MOD .. "+SHIFT+grave", function()
+	local m = hl.get_active_monitor()
+	if not m then
+		return
+	end
+	if m.active_special_workspace and m.active_special_workspace.name == "special:magic" then
+		hl.dispatch(hl.dsp.window.move({ workspace = m.active_workspace.name }))
+	else
+		hl.dispatch(hl.dsp.window.move({ workspace = "special:magic" }))
+	end
+end)
 
 -- Scroll through existing workspaces with MAIN_MOD + scroll
-hl.bind(MAIN_MOD .. "+mouse_down", function()
-	smw.workspace("m+1")
-end)
-hl.bind(MAIN_MOD .. "+period", function()
-	smw.workspace("m+1")
-end)
-hl.bind(MAIN_MOD .. "+SHIFT+period", function()
-	smw.move_to_workspace("m+1")
-end)
-hl.bind(MAIN_MOD .. "+mouse_up", function()
-	smw.workspace("m-1")
-end)
-hl.bind(MAIN_MOD .. "+comma", function()
-	smw.workspace("m-1")
-end)
-hl.bind(MAIN_MOD .. "+SHIFT+comma", function()
-	smw.move_to_workspace("m-1")
-end)
+hl.bind(MAIN_MOD .. "+mouse_down", smw.cycle_workspaces("next"))
+hl.bind(MAIN_MOD .. "+period", smw.cycle_workspaces("next"))
+hl.bind(MAIN_MOD .. "+SHIFT+period", smw.move_to_workspace("+1"))
+hl.bind(MAIN_MOD .. "+mouse_up", smw.cycle_workspaces("prev"))
+hl.bind(MAIN_MOD .. "+comma", smw.cycle_workspaces("prev"))
+hl.bind(MAIN_MOD .. "+SHIFT+comma", smw.move_to_workspace("-1"))
 
 -- Move/resize windows with MAIN_MOD + LMB/RMB and dragging
 hl.bind(MAIN_MOD .. "+mouse:272", hl.dsp.window.drag(), { mouse = true })

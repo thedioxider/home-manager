@@ -20,10 +20,6 @@
     };
     tealdeer.enable = true;
     pandoc.enable = true;
-    # claude-code = {
-    #   enable = true;
-    #   package = pkgs.unstable.claude-code;
-    # };
     codex.enable = true;
     distrobox = {
       enable = true;

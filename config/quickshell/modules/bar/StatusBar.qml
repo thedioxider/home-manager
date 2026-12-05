@@ -201,6 +201,30 @@ PanelWindow {
             pointer: workspacesWidgetProxy
             drawerOpen: false
 
+            // When workspaces' ids are changed, Quickshell becomes desynced with
+            // actual workspace list and needs manual refresh
+            Connections {
+                target: Hyprland
+
+                function onRawEvent(event) {
+                    if (event.name == "changeworkspaceid") {
+                        workspaceRefresh.restart();
+                    }
+                }
+            }
+
+            Timer {
+                id: workspaceRefresh
+                interval: 100
+                repeat: false
+
+                onTriggered: {
+                    Hyprland.refreshWorkspaces();
+                    Hyprland.refreshMonitors();
+                    Hyprland.refreshToplevels();
+                }
+            }
+
             Instantiator {
                 id: workspaces
                 model: Hyprland.workspaces.values.filter(ws => ws.monitor == statusBar.hyprMonitor && ws.id > 0)

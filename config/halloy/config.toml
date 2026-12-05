@@ -8,3 +8,11 @@ channels = ["#halloy"]
 [servers.redacted]
 server = "irc.scratch-network.net"
 nickname = "Diomentia"
+alt_nicks = ["theDioxider"]
+who_poll_enabled = false
+ping_time = 30
+ping_timeout = 60
+reconnect_delay = 30
+
+[servers.redacted.irc_protocol_log]
+enabled = true

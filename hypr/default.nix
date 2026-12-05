@@ -1,6 +1,11 @@
 { pkgs, inputs, ... }:
 let
-  hyprcapture = pkgs.callPackage ./hyprcapture { inherit inputs pkgs; };
+  luaPlugins = pkgs.linkFarm "lua-plugins" [
+    {
+      name = "smw";
+      path = inputs.hyprland-split-monitor-workspaces;
+    }
+  ];
   graceful-hyprshutdown = pkgs.writeShellApplication {
     name = "graceful-hyprshutdown";
     runtimeInputs = with pkgs; [ hyprshutdown ];
@@ -47,27 +52,29 @@ in
 
     configType = "lua";
     extraConfig = ''
-      require("monitors")
+      -- load lua plugins from nix store
+      package.path = "${luaPlugins}/?.lua;"
+        .. "${luaPlugins}/?/init.lua;"
+        .. package.path
 
-      hl.plugin.load("${
-        inputs.hyprland-split-monitor-workspaces.packages.${pkgs.stdenv.hostPlatform.system}.default
-      }/lib/libsplit-monitor-workspaces.so")
-      hl.plugin.load("${hyprcapture}/lib/libhyprcapture.so")
-      hl.config({ plugin = { hyprcapture = { helper = "${hyprcapture}/bin/hyprcapture-ui" } } })
+      dofile("/home/dio/.config/hypr/hyprmoncfg-monitors.lua")
 
       local root = debug.getinfo(1, "S").source:match("@(.*/)")
-      package.path = package.path .. ";" .. root .. "land/?.lua"
+      package.path = root .. "land/?.lua;" .. package.path
       require("core")
     '';
   };
 
   home.packages = [
-    hyprcapture
+    inputs.waytator.packages.${pkgs.stdenv.hostPlatform.system}.default
     graceful-hyprshutdown
   ]
   ++ (with pkgs; [
+    hyprmoncfg
+    grim
+    slurp
     gpu-screen-recorder
-    hyprland-qtutils
+    hyprland-guiutils
     hyprland-protocols
 
     waypaper
