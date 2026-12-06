@@ -15,15 +15,19 @@ hl.config({
 			ignore_opacity = true,
 			popups = true,
 			special = true,
-			variant = "drops",
 			size = 4,
 			passes = 2,
 			noise = 0.05,
+			-- variant = "drops",
 		},
 
 		wobble = {
 			enabled = true,
 		},
+	},
+
+	render = {
+		new_render_scheduling = true,
 	},
 })
 

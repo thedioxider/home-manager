@@ -447,6 +447,34 @@ PanelWindow {
             radius: width / 2
             color: Theme.palette.backgroundAlt
             rippleColor: Theme.palette.surface
+            onClicked: () => {
+                Quickshell.execDetached(["hyprctl", "eval", `
+                    local key = "decoration.blur.variant"
+                    local current = hl.get_config(key)
+                    if current ~= 3 then
+                        originalBlurVariant = current
+                        hl.config({ [key] = 'drops' })
+                    elseif originalBlurVariant ~= nil then
+                        hl.config({ [key] = originalBlurVariant })
+                        originalBlurVariant = nil
+                    end
+                `]);
+            }
+
+            StatusGlyphItem {
+                anchors.centerIn: parent
+                text: "\ue34a"
+                color: Theme.palette.onBackground
+            }
+        }
+
+        RippleButton {
+            Layout.fillWidth: true
+            Layout.margins: statusBar.itemMargins
+            implicitHeight: width
+            radius: width / 2
+            color: Theme.palette.backgroundAlt
+            rippleColor: Theme.palette.surface
             onClicked: () => Quickshell.execDetached(["kitty", "hyprmoncfg"])
 
             StatusGlyphItem {
