@@ -313,6 +313,7 @@ hl.bind(MAIN_MOD .. "+SHIFT+comma", smw.move_to_workspace("-1"))
 -- Move/resize windows with MAIN_MOD + LMB/RMB and dragging
 hl.bind(MAIN_MOD .. "+mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(MAIN_MOD .. "+mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind(MAIN_MOD .. "+SHIFT+mouse:272", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind(
