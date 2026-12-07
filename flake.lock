@@ -298,6 +298,26 @@
         "type": "github"
       }
     },
+    "hyprtacle": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796704530,
+        "narHash": "sha256-SECDTpfX5PY/7WozPNlMw5jFfVzRQziPrNbevrLKe1s=",
+        "owner": "thedioxider",
+        "repo": "hyprtacle",
+        "rev": "28aa3d4532950344f11b1aa97e01d8bc089bfb23",
+        "type": "github"
+      },
+      "original": {
+        "owner": "thedioxider",
+        "repo": "hyprtacle",
+        "type": "github"
+      }
+    },
     "hyprtoolkit": {
       "inputs": {
         "aquamarine": [
@@ -545,14 +565,14 @@
         "home-manager": "home-manager",
         "hyprland": "hyprland",
         "hyprland-split-monitor-workspaces": "hyprland-split-monitor-workspaces",
+        "hyprtacle": "hyprtacle",
         "neovim-nightly": "neovim-nightly",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": [
           "home-manager",
           "nixpkgs"
         ],
-        "nixpkgs-stable": "nixpkgs-stable",
-        "waytator": "waytator"
+        "nixpkgs-stable": "nixpkgs-stable"
       }
     },
     "systems": {
@@ -567,27 +587,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default-linux",
-        "type": "github"
-      }
-    },
-    "waytator": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796051346,
-        "narHash": "sha256-6dgh9gudoEgNBblAIwY98h2KkMzjCkadMYqbU2xEZiE=",
-        "owner": "faetalize",
-        "repo": "waytator",
-        "rev": "44d6c9688aa41279bdee47451badbab25eb99ee7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "faetalize",
-        "ref": "stable",
-        "repo": "waytator",
         "type": "github"
       }
     },
