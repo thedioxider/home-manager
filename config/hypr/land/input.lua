@@ -18,10 +18,6 @@ hl.config({
 		},
 	},
 
-	animations = {
-		workspace_wraparound = true,
-	},
-
 	gestures = {
 		workspace_swipe_create_new = false,
 		workspace_swipe_cancel_ratio = 0.2,

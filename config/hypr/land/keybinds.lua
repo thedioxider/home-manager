@@ -29,6 +29,21 @@ local function dsp_by_layout(cases)
 	end
 end
 
+local function cycle_workspace(direction)
+	return function()
+		local count = smw.get_amount_of_workspaces()
+		local slot = (hl.get_active_workspace().id - 1) % count + 1
+		local wraps = (direction == "prev" and slot == 1) or (direction == "next" and slot == count)
+		if wraps then
+			require("looks").set_workspace_slide({ reversed = true })
+		end
+		smw.cycle_workspaces(direction)()
+		if wraps then
+			require("looks").set_workspace_slide()
+		end
+	end
+end
+
 hl.bind("XF86PowerOff", hl.dsp.exec_cmd("qs ipc call power-menu open"))
 hl.bind(MAIN_MOD .. "+T", hl.dsp.exec_cmd(programs.terminal))
 hl.bind(MAIN_MOD .. "+C", hl.dsp.window.close())
@@ -71,13 +86,13 @@ local function swap_workspaces(a, b)
 		change_id(b, a)
 		change_id(tmp, b)
 	end
-
 	local function move_workspace(id, monitor)
 		hl.dispatch(hl.dsp.workspace.move({
 			workspace = tostring(id),
 			monitor = monitor.name,
 		}))
 	end
+
 	local wa = hl.get_workspace(tostring(a))
 	local wb = hl.get_workspace(tostring(b))
 	if wa and wb then
@@ -88,9 +103,9 @@ local function swap_workspaces(a, b)
 	end
 end
 
--- Swap windows of the active workspaces or of all same-numbered
--- workspaces between the current and the next monitor
-local function swap_with_next_monitor(all)
+-- Swap active workspaces or all same-numbered workspaces
+-- between the current and the next monitor
+local function swap_with_next_monitor(swapAll)
 	local cur = hl.get_active_monitor()
 	local nxt = hl.get_monitor("+1")
 	if not cur or not nxt or cur.id == nxt.id then
@@ -101,20 +116,26 @@ local function swap_with_next_monitor(all)
 	if not a or not b or a < 1 or b < 1 then
 		return
 	end
+	require("looks").set_workspace_slide({ distance = 0 })
 	local active = hl.get_active_window()
-	if all then
+	if swapAll then
 		local count = smw.get_amount_of_workspaces()
 		local base_a = a - (a - 1) % count
 		local base_b = b - (b - 1) % count
 		for i = 0, count - 1 do
 			swap_workspaces(base_a + i, base_b + i)
 		end
+		hl.dispatch(hl.dsp.focus({ workspace = tostring(base_a + (b - base_b)) }))
+		hl.dispatch(hl.dsp.focus({ workspace = tostring(base_b + (a - base_a)) }))
 	else
 		swap_workspaces(a, b)
+		hl.dispatch(hl.dsp.focus({ workspace = tostring(b) }))
+		hl.dispatch(hl.dsp.focus({ workspace = tostring(a) }))
 	end
 	if active then
 		hl.dispatch(hl.dsp.focus({ window = active }))
 	end
+	require("looks").set_workspace_slide()
 end
 
 hl.bind(MAIN_MOD .. "+A", hl.dsp.window.move({ monitor = "+1", follow = true }))
@@ -179,7 +200,7 @@ hl.bind(
 			then
 				hl.dispatch(hl.dsp.focus({ direction = "u" }))
 			else
-				smw.cycle_workspaces("prev")()
+				cycle_workspace("prev")()
 			end
 		end,
 	})
@@ -196,7 +217,7 @@ hl.bind(
 			then
 				hl.dispatch(hl.dsp.focus({ direction = "d" }))
 			else
-				smw.cycle_workspaces("next")()
+				cycle_workspace("next")()
 			end
 		end,
 	})
@@ -303,11 +324,11 @@ hl.bind(MAIN_MOD .. "+SHIFT+grave", function()
 end)
 
 -- Scroll through existing workspaces with MAIN_MOD + scroll
-hl.bind(MAIN_MOD .. "+mouse_down", smw.cycle_workspaces("next"))
-hl.bind(MAIN_MOD .. "+period", smw.cycle_workspaces("next"))
+hl.bind(MAIN_MOD .. "+mouse_down", cycle_workspace("next"))
+hl.bind(MAIN_MOD .. "+period", cycle_workspace("next"))
 hl.bind(MAIN_MOD .. "+SHIFT+period", smw.move_to_workspace("+1"))
-hl.bind(MAIN_MOD .. "+mouse_up", smw.cycle_workspaces("prev"))
-hl.bind(MAIN_MOD .. "+comma", smw.cycle_workspaces("prev"))
+hl.bind(MAIN_MOD .. "+mouse_up", cycle_workspace("prev"))
+hl.bind(MAIN_MOD .. "+comma", cycle_workspace("prev"))
 hl.bind(MAIN_MOD .. "+SHIFT+comma", smw.move_to_workspace("-1"))
 
 -- Move/resize windows with MAIN_MOD + LMB/RMB and dragging

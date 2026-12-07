@@ -83,5 +83,22 @@ hl.animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "easeOutQu
 hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
 hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, spring = "easyFaster", style = "slidevert" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
+
+local function set_workspace_slide(opts)
+	opts = opts or {}
+	local distance = opts.distance or 100
+	hl.animation({
+		enabled = true,
+		leaf = "workspaces",
+		speed = 1.94,
+		spring = "easyFaster",
+		style = ("slidevert %d%%"):format(opts.reversed and -distance or distance),
+	})
+end
+
+set_workspace_slide()
+
+return {
+	set_workspace_slide = set_workspace_slide,
+}
