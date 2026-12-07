@@ -28,14 +28,14 @@
 -- 	position = "auto",
 -- 	scale = 1,
 -- })
-
-hl.monitor({
-	output = "",
-	mode = "preferred",
-	position = "auto",
-	scale = 1,
-	mirror = "eDP-1",
-})
+--
+-- hl.monitor({
+-- 	output = "",
+-- 	mode = "preferred",
+-- 	position = "auto",
+-- 	scale = 1,
+-- 	mirror = "eDP-1",
+-- })
 
 -- To add free space on screen
 -- reserved_area = { top, right, bottom, left }
