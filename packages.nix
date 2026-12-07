@@ -52,6 +52,7 @@
     qdirstat
     deno
     qbittorrent
+    prismlauncher
   ])
   ++ (with pkgs; [
     telegram-desktop

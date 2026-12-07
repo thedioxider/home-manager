@@ -66,7 +66,6 @@ in
   };
 
   home.packages = [
-    inputs.waytator.packages.${pkgs.stdenv.hostPlatform.system}.default
     graceful-hyprshutdown
   ]
   ++ (with pkgs; [
@@ -76,6 +75,7 @@ in
     gpu-screen-recorder
     hyprland-guiutils
     hyprland-protocols
+    kdePackages.spectacle
 
     waypaper
 
@@ -96,6 +96,24 @@ in
       target = "hyprland-session.target";
     };
   };
+  services.hyprtacle.enable = true;
+  # programs.satty = {
+  #   enable = true;
+  #   settings = {
+  #     general = {
+  #       fullscreen = "current-screen";
+  #       early-exit = [ "copy" ];
+  #       output-filename = "~/Pictures/Screenshots/screenshot-%Y-%m-%d_%H%M%S.png";
+  #       actions-on-right-click = [ "exit" ];
+  #       actions-on-enter = [ "save-to-clipboard" ];
+  #       actions-on-escape = [ "exit" ];
+  #     };
+  #     font = {
+  #       family = "CaskaydiaCove NFM";
+  #       fallback = [ "Roboto" ];
+  #     };
+  #   };
+  # };
   programs.waybar = {
     enable = false;
     # systemd = {

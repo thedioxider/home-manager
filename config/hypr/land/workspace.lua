@@ -24,6 +24,10 @@ hl.config({
 		focus_fit_method = 0,
 		wrap_focus = true,
 	},
+
+	animations = {
+		workspace_wraparound = false,
+	},
 })
 
 ---- Setup all existing workspaces

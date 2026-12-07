@@ -16,8 +16,8 @@
       # inputs.hyprland.follows = "hyprland";
       flake = false;
     };
-    waytator = {
-      url = "github:faetalize/waytator/stable";
+    hyprtacle = {
+      url = "github:thedioxider/hyprtacle";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -98,6 +98,7 @@
             ### Other
             inputs.nix-flatpak.homeManagerModules.nix-flatpak
             inputs.hyprland.homeManagerModules.default
+            inputs.hyprtacle.homeModules.default
           ];
 
           extraSpecialArgs = {
