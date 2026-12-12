@@ -148,6 +148,7 @@ end)
 
 hl.layer_rule({ match = { namespace = "selection" }, no_anim = true })
 hl.bind("Print", hl.dsp.exec_cmd(programs.screenshot_region))
+hl.bind(MAIN_MOD .. "+Print", hl.dsp.exec_cmd(programs.screenshot_window))
 
 -- Move focus with MAIN_MOD + arrow keys
 hl.bind(MAIN_MOD .. "+left", hl.dsp.focus({ direction = "l" }))
