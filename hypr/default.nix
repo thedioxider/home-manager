@@ -96,7 +96,13 @@ in
       target = "hyprland-session.target";
     };
   };
-  services.hyprtacle.enable = true;
+  services.hyprtacle = {
+    enable = true;
+    manualCursorHide = {
+      enable = true;
+      # delay = 350;
+    };
+  };
   # programs.satty = {
   #   enable = true;
   #   settings = {
