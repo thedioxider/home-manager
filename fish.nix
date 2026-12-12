@@ -42,7 +42,7 @@
             echo "no flake at $dir" >&2
             return 1
           end
-          nix develop --profile "$dir/.gcroot-$attr" $rest "$HOME/Shells/$target"
+          nix develop --profile "$dir/.gcroot-$attr" $rest "$HOME/Shells/$target" --command (status fish-path) -i
         '';
       };
     };
