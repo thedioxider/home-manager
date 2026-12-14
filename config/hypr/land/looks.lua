@@ -88,12 +88,16 @@ hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" 
 local function set_workspace_slide(opts)
 	opts = opts or {}
 	local distance = opts.distance or 100
+	local strDistance = (" %d%%"):format(opts.reversed and -distance or distance)
+	if strDistance == " 100%" then
+		strDistance = ""
+	end
 	hl.animation({
 		enabled = true,
 		leaf = "workspaces",
 		speed = 1.94,
 		spring = "easyFaster",
-		style = ("slidevert %d%%"):format(opts.reversed and -distance or distance),
+		style = "slidevert" .. strDistance,
 	})
 end
 
