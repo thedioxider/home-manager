@@ -17,5 +17,6 @@ lib: pkg:
   "cudnn"
   "discord"
   "discord-unwrapped"
+  "postman"
 ])
 || (builtins.match "^(cuda_[a-z_]+)|(libcu[a-z]+)$" (lib.getName pkg)) != null

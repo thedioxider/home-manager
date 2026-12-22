@@ -53,6 +53,7 @@
     deno
     qbittorrent
     prismlauncher
+    postman
   ])
   ++ (with pkgs; [
     telegram-desktop
