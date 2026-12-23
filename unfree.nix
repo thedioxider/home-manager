@@ -10,10 +10,10 @@ lib: pkg:
   "steam-unwrapped"
   "aseprite"
   "zoom"
-  "idea"
   "discord"
   "discord-unwrapped"
   "postman"
+  "intellij-idea"
 
   # "cuda-merged"
   # "libnvjitlink"
