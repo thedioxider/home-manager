@@ -2,13 +2,16 @@
   description = "Home Manager configuration of Diomentia";
 
   inputs = {
-    home-manager.url = "home-manager/master";
-    nixpkgs.follows = "home-manager/nixpkgs";
-    nixpkgs-stable.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixpkgs-unstable";
+    nixpkgs-stable.url = "nixpkgs/nixpkgs-26.11";
+    home-manager = {
+      url = "home-manager/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     neovim-nightly = {
       url = "github:nix-community/neovim-nightly-overlay";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
     hyprland-split-monitor-workspaces = {
