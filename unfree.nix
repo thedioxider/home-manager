@@ -10,13 +10,14 @@ lib: pkg:
   "steam-unwrapped"
   "aseprite"
   "zoom"
-  "idea"
-  "cuda-merged"
-  "libnvjitlink"
-  "libnpp"
-  "cudnn"
   "discord"
   "discord-unwrapped"
   "postman"
+  "intellij-idea"
+
+  # "cuda-merged"
+  # "libnvjitlink"
+  # "libnpp"
+  # "cudnn"
 ])
-|| (builtins.match "^(cuda_[a-z_]+)|(libcu[a-z]+)$" (lib.getName pkg)) != null
+# || (builtins.match "^(cuda_[a-z_]+)|(libcu[a-z]+)$" (lib.getName pkg)) != null

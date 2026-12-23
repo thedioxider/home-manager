@@ -32,7 +32,6 @@
     scooter
     picocom
     rshell
-    jetbrains.idea-oss
     bc
     xxd
     hexedit
@@ -61,6 +60,7 @@
     krita
     android-studio
     android-tools
+    intellij-idea
     nixd
     qt6.qtdeclarative
     bitwarden-desktop
